@@ -1,0 +1,201 @@
+/* CSS Variables - Mystical Premium Design System */
+:root {
+  /* Colors */
+  --color-bg-primary: #0E0B1A;
+  --color-bg-gradient: #1A1330;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-accent: #D4AF37;
+  --color-text-primary: #E8E4F0;
+  --color-text-secondary: #9B93B0;
+  --color-border: rgba(212, 175, 55, 0.25);
+  
+  /* Fonts */
+  --font-heading: Georgia, serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Spacing */
+  --container-max-width: 960px;
+  --border-radius: 16px;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background: radial-gradient(ellipse at top, var(--color-bg-gradient) 0%, var(--color-bg-primary) 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Layout */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+/* Typography */
+.heading {
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-md);
+}
+
+h1.heading {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+h2.heading {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-md);
+}
+
+h3.heading {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Card Component */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+}
+
+/* Button Component */
+.btn {
+  background: var(--color-accent);
+  color: var(--color-bg-primary);
+  border: none;
+  border-radius: 8px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn:hover {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.3);
+}
+
+/* Pulse Animation for Loading */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.pulse-symbol {
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  margin-right: var(--spacing-sm);
+}
+
+/* Text Utilities */
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+.text-italic {
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-sm);
+  }
+  
+  h1.heading {
+    font-size: 2rem;
+  }
+  
+  h2.heading {
+    font-size: 1.5rem;
+  }
+  
+  h3.heading {
+    font-size: 1.25rem;
+  }
+  
+  .card {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  h1.heading {
+    font-size: 1.75rem;
+  }
+  
+  h2.heading {
+    font-size: 1.25rem;
+  }
+  
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
